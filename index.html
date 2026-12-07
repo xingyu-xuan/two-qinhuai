@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101413">
+  <title>两条秦淮河 / Two Qinhuai</title>
+  <meta name="description" content="16 张照片，2 段录音，161 秒。一次秋季傍晚的步行，和两条听起来很不一样的河。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (new URLSearchParams(window.location.search).has('static')) {
+      document.documentElement.classList.add('static');
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-head" id="siteHead">
+    <a class="brand" href="#top" aria-label="回到开头">
+      <span class="brand__cn">两条秦淮河</span>
+      <span class="brand__en">TWO QINHUAI</span>
+    </a>
+    <div class="head-right">
+      <button class="head-sound" id="openPlayer" type="button">
+        <span class="head-sound__dot" aria-hidden="true"></span>
+        声音 / SOUND
+      </button>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="章节导航">
+    <a href="#listen" class="nav-dot" aria-label="00 盲听"><span class="nav-num">00</span><span class="nav-label">盲听</span></a>
+    <a href="#archive" class="nav-dot" aria-label="01 档案"><span class="nav-num">01</span><span class="nav-label">档案</span></a>
+    <a href="#sound" class="nav-dot" aria-label="02 声音"><span class="nav-num">02</span><span class="nav-label">声音</span></a>
+    <a href="#image" class="nav-dot" aria-label="03 影像"><span class="nav-num">03</span><span class="nav-label">影像</span></a>
+    <a href="#findings" class="nav-dot" aria-label="04 发现"><span class="nav-num">04</span><span class="nav-label">发现</span></a>
+    <a href="#context" class="nav-dot" aria-label="05 语境"><span class="nav-num">05</span><span class="nav-label">语境</span></a>
+    <a href="#sketch" class="nav-dot" aria-label="06 草图"><span class="nav-num">06</span><span class="nav-label">草图</span></a>
+    <a href="#claim" class="nav-dot" aria-label="07 主张"><span class="nav-num">07</span><span class="nav-label">主张</span></a>
+    <a href="#question" class="nav-dot" aria-label="08 提问"><span class="nav-num">08</span><span class="nav-label">提问</span></a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <figure class="hero__panel hero__panel--inner">
+          <img src="assets/photos/inner-03.jpg" alt="">
+        </figure>
+        <figure class="hero__panel hero__panel--outer">
+          <img src="assets/photos/outer-02.jpg" alt="">
+        </figure>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__stamp" aria-hidden="true"><span>秦</span><span>淮</span></div>
+
+      <div class="hero__content">
+        <p class="eyebrow">南京 · 2026 秋 · 声画档案</p>
+        <h1 class="hero__title"><span>两条</span><span>秦淮河</span></h1>
+        <p class="hero__en">TWO QINHUAI</p>
+        <p class="hero__lede">16 张照片，2 段录音，161 秒。<br>一次秋季傍晚的步行，和两条听起来很不一样的河。</p>
+        <a class="scroll-cue" href="#listen">
+          <span>先听，再看</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="hero__labels" aria-hidden="true">
+        <span>INNER / 内秦淮</span>
+        <span>OUTER / 外秦淮</span>
+      </div>
+    </section>
+
+    <section class="chapter chapter--listen" id="listen">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">00</span>
+          <div>
+            <p class="kicker">LISTEN FIRST</p>
+            <h2>先别看图，听 12 秒</h2>
+          </div>
+        </div>
+
+        <p class="lead reveal">两段录音，来自同一条河的两个方向。<br>先不看标签，猜哪一段是内秦淮。</p>
+
+        <div class="blindtest reveal" id="blindtest">
+          <div class="blindtest__wave" id="blindWave" aria-hidden="true">
+            <span class="blindtest__line"></span>
+            <span class="blindtest__pulse"></span>
+            <span class="blindtest__tag">12 SEC</span>
+          </div>
+
+          <div class="blindtest__controls">
+            <button class="btn btn--primary" id="blindPlay" type="button">开始盲听</button>
+            <div class="blindtest__answers" id="blindAnswers" hidden>
+              <span class="micro">这是哪一段？</span>
+              <button class="choice" type="button" data-answer="inner">内秦淮</button>
+              <button class="choice" type="button" data-answer="outer">外秦淮</button>
+            </div>
+            <p class="micro" id="blindHint">戴上耳机，或者把音量调大一点。</p>
+          </div>
+
+          <div class="blindtest__reveal" id="blindReveal" hidden>
+            <p class="kicker" id="blindRevealKicker">这段是外秦淮</p>
+            <p id="blindRevealText">安静，但不是空的。风声、水声、远处的车流。它听起来像“没有发生什么”，其实一直有低频在托着。</p>
+            <button class="btn" id="blindNext" type="button">再听内秦淮的 12 秒</button>
+          </div>
+        </div>
+
+        <p class="micro footnote reveal">录音全长 77 秒（内）和 83 秒（外）；盲听各取前 12 秒。</p>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>同一条河，两个方向。先把材料摊开。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--archive" id="archive">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">01</span>
+          <div>
+            <p class="kicker">THE ARCHIVE</p>
+            <h2>一份很小的档案</h2>
+          </div>
+        </div>
+
+        <div class="archive__intro reveal">
+          <p class="lead">这不是一次统计调查。</p>
+          <p>一个秋季傍晚，我沿着夫子庙核心段走到城墙外的护城河段。拍了 16 张照片，录了 2 段声音。样本很小，所以它不证明两条河“是什么”，只记录我在这条路线上听见、看见的差别。</p>
+          <p>我最初想证明内秦淮更吵、外秦淮更静。后来发现，这个对比只是故事的入口。</p>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><strong>9</strong><span>内秦淮照片</span></div>
+          <div class="stat"><strong>7</strong><span>外秦淮照片</span></div>
+          <div class="stat"><strong>2</strong><span>段录音</span></div>
+          <div class="stat"><strong>161<small>s</small></strong><span>声音总长</span></div>
+          <div class="stat"><strong>1</strong><span>个傍晚</span></div>
+          <div class="stat stat--red"><strong>0</strong><span>次访谈</span></div>
+        </div>
+
+        <div class="route reveal" aria-label="步行路线示意">
+          <div class="route__line" aria-hidden="true"></div>
+          <div class="route__point">
+            <span class="route__dot"></span>
+            <span class="route__num">01</span>
+            <b>夫子庙核心段</b>
+            <small>内秦淮 / 9 张照片</small>
+          </div>
+          <div class="route__point">
+            <span class="route__dot"></span>
+            <span class="route__num">02</span>
+            <b>城墙一线</b>
+            <small>转折 / 步行</small>
+          </div>
+          <div class="route__point">
+            <span class="route__dot"></span>
+            <span class="route__num">03</span>
+            <b>1865 · 护城河段</b>
+            <small>外秦淮 / 7 张照片</small>
+          </div>
+        </div>
+
+        <div class="method-row reveal">
+          <details class="method">
+            <summary>方法与边界 <span class="method__plus" aria-hidden="true">+</span></summary>
+            <div class="method__body">
+              <p>时间：2026 年秋季的一个傍晚。路线：夫子庙核心段 → 城墙一线 → 1865 / 护城河段。设备：手机拍照与录音。</p>
+              <p>我没有做访谈，没有进居民家，也没有在夜间回来。照片 EXIF 已被清理，具体拍摄时间无法从文件复核；这里只保留“秋季傍晚”这一层时间信息。</p>
+              <p>所以这份档案不证明两条河的“日常”，只记录我在这条路线上听见、看见的差别。</p>
+            </div>
+          </details>
+          <p class="method-note">“0 次访谈”不是谦虚，是这份材料的边界。</p>
+        </div>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>材料里最先说话的是声音。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--sound" id="sound">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">02</span>
+          <div>
+            <p class="kicker">THE SOUND</p>
+            <h2>两条波形，两种断法</h2>
+          </div>
+        </div>
+
+        <div class="tracks">
+          <article class="track track--inner reveal">
+            <div class="track__head">
+              <span class="track__tag">内秦淮</span>
+              <span class="track__dur">77.45 s</span>
+            </div>
+            <button class="track__wave" type="button" data-play="inner" aria-label="播放内秦淮录音">
+              <img src="assets/wave/inner.png" alt="内秦淮录音波形，约 77 秒">
+              <span class="track__play">▶ 播放</span>
+            </button>
+            <div class="track__meta"><span>持续 · 密集 · 靠近</span><span>INNER</span></div>
+            <p>大部分时间很密。人声、广播、车流、画舫马达叠在一起。结尾前突然低下去十几秒，像有人把音量拧小。</p>
+            <div class="track__marks" aria-label="波形时间点">
+              <span>00:00 持续</span><span>00:56 低下去</span><span>01:08 又起</span>
+            </div>
+          </article>
+
+          <article class="track track--outer reveal">
+            <div class="track__head">
+              <span class="track__tag">外秦淮</span>
+              <span class="track__dur">83.44 s</span>
+            </div>
+            <button class="track__wave" type="button" data-play="outer" aria-label="播放外秦淮录音">
+              <img src="assets/wave/outer.png" alt="外秦淮录音波形，约 83 秒">
+              <span class="track__play">▶ 播放</span>
+            </button>
+            <div class="track__meta"><span>长静 · 一阵事件 · 回到静</span><span>OUTER</span></div>
+            <p>长时间贴着基线。中后段才出现一小簇事件，可能是游船、车流或一阵风，然后又回到安静。安静不是空的，它有底噪。</p>
+            <div class="track__marks" aria-label="波形时间点">
+              <span>00:00 长静</span><span>00:40 一阵事件</span><span>01:12 回到静</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="sound-note reveal">两条波形都不是“全程高压”或“全程无声”。<br>真实的声音是断续的，只是断法不同。<br><span class="sound-note__small">但“断法不同”只是听感，不是解释。</span></p>
+        <p class="micro footnote reveal">时间点为按波形目测，取整到秒；不是声学事件标注。</p>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>声音给出轮廓，照片给出细节。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--image" id="image">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">03</span>
+          <div>
+            <p class="kicker">THE IMAGE</p>
+            <h2>照片比“一真一假”<br class="mobile-only">复杂</h2>
+          </div>
+        </div>
+
+        <div class="lens reveal">
+          <div class="lens__tabs" role="tablist" aria-label="四镜头">
+            <button class="lens__tab is-active" type="button" data-lens="relation" role="tab" aria-selected="true" aria-controls="lensStage">01 关系</button>
+            <button class="lens__tab" type="button" data-lens="place" role="tab" aria-selected="false" aria-controls="lensStage">02 地点</button>
+            <button class="lens__tab" type="button" data-lens="time" role="tab" aria-selected="false" aria-controls="lensStage">03 时间</button>
+            <button class="lens__tab" type="button" data-lens="weight" role="tab" aria-selected="false" aria-controls="lensStage">04 重量</button>
+          </div>
+
+          <div class="lens__stage" id="lensStage" role="tabpanel" aria-live="polite">
+            <figure class="lens__pair">
+              <div class="lens__img"><img id="lensInner" src="assets/photos/inner-04.jpg" alt="内秦淮：夫子庙商业街，店招、连锁店和电动车"></div>
+              <figcaption><span class="lens__side">内秦淮</span><span id="lensInnerCap">夫子庙商业街：店招、连锁店、电动车。</span></figcaption>
+            </figure>
+            <figure class="lens__pair">
+              <div class="lens__img"><img id="lensOuter" src="assets/photos/outer-01.jpg" alt="外秦淮：城墙下的停车场，树、车、墙"></div>
+              <figcaption><span class="lens__side">外秦淮</span><span id="lensOuterCap">城墙下的停车场：树、车、墙。</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="lens__text">
+            <span class="lens__label" id="lensLabel">关系 / RELATION</span>
+            <p id="lensText" aria-live="polite">内秦淮的河岸上，人和消费符号挨得很近：店招、灯笼、游船、游客。外秦淮的河岸上，人和城墙、停车场、通勤路线挨得很近。</p>
+          </div>
+        </div>
+
+        <p class="lead reveal image__lead">照片越多，我越难把两条河分成两个阵营。<br>我没有把不符合论点的照片删掉；它们让对比变得不那么干净，但也更接近我实际看到的东西。</p>
+
+        <div class="contact reveal">
+          <div class="contact__head">
+            <h3>16 张底片</h3>
+            <p class="micro">按拍摄顺序排列，点击放大。左 9 张内秦淮，右 7 张外秦淮。</p>
+          </div>
+          <div class="contact__grid" id="contactGrid"></div>
+        </div>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>把听到的和看到的放在一起，能确定的并不多。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--findings" id="findings">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">04</span>
+          <div>
+            <p class="kicker">FINDINGS</p>
+            <h2>三个发现</h2>
+          </div>
+        </div>
+
+        <div class="findings">
+          <article class="finding reveal">
+            <span class="finding__num">01</span>
+            <h3>饱和与稀疏是真的</h3>
+            <p>内秦淮的波形更密，外秦淮的波形更长、更空。这不是错觉：同一条河，两个方向，声音的“断法”不一样。</p>
+          </article>
+          <article class="finding reveal">
+            <span class="finding__num">02</span>
+            <h3>但没有绝对的安静</h3>
+            <p>外秦淮的“留白”里仍有低频底噪；内秦淮的“高压”里也有突然低下去的十几秒。安静和喧哗都是相对的。</p>
+          </article>
+          <article class="finding finding--accent reveal">
+            <span class="finding__num">03</span>
+            <h3>两条河都被安排过</h3>
+            <p>前两个发现来自听感和影像，第三个发现来自资料。外秦淮的安静，不只是历史留下来的；内秦淮的热闹，也不只是“古已有之”。</p>
+          </article>
+        </div>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>第三条发现，把我推向一个声音和照片都回答不了的问题。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--context" id="context">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">05</span>
+          <div>
+            <p class="kicker">CONTEXT</p>
+            <h2>外秦淮，<br class="mobile-only">是景观还是排涝？</h2>
+          </div>
+        </div>
+
+        <p class="lead reveal">声音和照片只能告诉我“哪里不一样”，不能告诉我“为什么不一样”。这是我留在数据卡里的待查任务；查完之后，答案比二选一更有意思。</p>
+
+        <div class="context__tabs reveal" role="tablist" aria-label="语境切换">
+          <button class="context__tab is-active" type="button" data-context="landscape" role="tab" aria-selected="true" aria-controls="contextPanel">景观河道</button>
+          <button class="context__tab" type="button" data-context="flood" role="tab" aria-selected="false" aria-controls="contextPanel">排涝通道</button>
+          <button class="context__tab" type="button" data-context="both" role="tab" aria-selected="false" aria-controls="contextPanel">其实都是</button>
+        </div>
+        <p class="micro context__hint reveal">三个标签不是三个答案，是三种解释。点一下后两个，答案会变。</p>
+
+        <div class="context__grid">
+          <div class="context__panel reveal" id="contextPanel" aria-live="polite">
+            <p class="kicker">LANDSCAPE</p>
+            <h3>它确实被当成景观来建设</h3>
+            <p>外秦淮被建成“显山、露水、见城、透绿”的景观廊道，串联中华门、西水关、大报恩寺、石头城，水木秦淮、City Boat 是它的新场景。</p>
+            <p>内秦淮更直接：它深耕“十里秦淮”IP，东段“南唐盛景”、南段“桨声灯影”、西五华里沉浸式游船《如梦秦淮》。河岸被组织成一条可以慢慢看的消费动线。</p>
+          </div>
+
+          <figure class="river-map reveal" aria-label="内外秦淮关系示意图">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="riverMapTitle">
+              <title id="riverMapTitle">内秦淮与外秦淮关系示意图，非比例尺</title>
+              <defs>
+                <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#8d8577" stroke-width="1.2" opacity=".55"/>
+                </pattern>
+              </defs>
+              <path d="M0 165 H760" stroke="none"/>
+              <path d="M46 112 C170 92 265 128 380 112 S610 92 714 112" fill="none" stroke="#b23a2f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M34 242 C170 220 280 260 400 240 S600 218 726 240" fill="none" stroke="#2f6b5e" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 178 H738" fill="none" stroke="url(#wallHatch)" stroke-width="12" opacity=".8"/>
+              <g fill="#b23a2f">
+                <circle cx="46" cy="112" r="5"/><circle cx="380" cy="112" r="5"/><circle cx="714" cy="112" r="5"/>
+              </g>
+              <g fill="#2f6b5e">
+                <circle cx="34" cy="242" r="5"/><circle cx="400" cy="240" r="5"/><circle cx="726" cy="240" r="5"/>
+              </g>
+              <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#151513">
+                <text x="46" y="82">内秦淮 · 约 5 km</text>
+                <text x="46" y="102" font-size="12" fill="#6e685d">东水关 → 西水关 · “十里秦淮”</text>
+                <text x="34" y="286">外秦淮 · 武定门闸以下 12.9 km 堤防</text>
+                <text x="34" y="306" font-size="12" fill="#6e685d">东山大桥 → 三汊河口 · 行洪入江</text>
+                <text x="390" y="178" font-size="12" fill="#6e685d">明城墙</text>
+              </g>
+              <g font-family="Consolas, monospace" font-size="11" fill="#8d8577">
+                <text x="600" y="40">NOT TO SCALE</text>
+                <text x="600" y="56">示意图</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <div class="facts reveal">
+          <div class="fact"><strong>5<small>km</small></strong><span>内秦淮全长，约“十里秦淮”</span></div>
+          <div class="fact"><strong>12.9<small>km</small></strong><span>外秦淮武定门闸以下堤防</span></div>
+          <div class="fact"><strong>40<small>万 m²</small></strong><span>夫子庙明清风格仿古建筑</span></div>
+          <div class="fact"><strong>200<small>年</small></strong><span>外秦淮堤防防洪标准（建成后）</span></div>
+        </div>
+
+        <p class="micro source-note reveal">来源：南京市水务局、江南时报、南京市地方志等。详见页末“参考与来源”。</p>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>查到这里，我回到最初那张草图。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--sketch" id="sketch">
+      <div class="wrap sketch__grid">
+        <figure class="sketch__figure reveal">
+          <img src="assets/sketch.jpg" alt="手绘结构草图：五幕，对照结构">
+          <figcaption>原始草图 / 5 幕 / 2026.11.20</figcaption>
+        </figure>
+
+        <div class="sketch__text">
+          <div class="chapter-head reveal">
+            <span class="num">06</span>
+            <div>
+              <p class="kicker">THE SKETCH</p>
+              <h2>这张草图，是起点</h2>
+            </div>
+          </div>
+          <p class="lead reveal">它本来是一个交作业的结构：体量、声音、细节、发现、结尾。现在，它变成了这件作品的骨架；但它画的是我出发时的答案，不是现在的答案。</p>
+
+          <ol class="acts reveal">
+            <li><span>01</span><b>体量</b><p>牌坊 vs 城门。先把两个空间的尺度摆在一起。</p></li>
+            <li><span>02</span><b>声音</b><p>密 vs 疏。波形是这一章的“远景”。</p></li>
+            <li><span>03</span><b>细节</b><p>奶茶 vs 砖墙。草图里的奶茶是符号，不是照片证据；照片里没有一杯奶茶的特写。</p></li>
+            <li><span>04</span><b>发现</b><p>消费的喧哗 vs 历史的留白。然后，这个对比被语境推翻了一半。</p></li>
+            <li><span>05</span><b>结尾</b><p>下一次城市更新，这些地方会被画成什么样？</p></li>
+          </ol>
+
+          <p class="micro footnote reveal">第 5 幕的问号，变成了前面的语境，和后面的主张。</p>
+
+          <div class="bridge reveal">
+            <span class="bridge__line" aria-hidden="true"></span>
+            <p>它画的是一个更简单的世界。现在，我要改答案。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--claim" id="claim">
+      <div class="wrap">
+        <div class="chapter-head reveal">
+          <span class="num">07</span>
+          <div>
+            <p class="kicker">THE CLAIM</p>
+            <h2>我不再说“一真一假”</h2>
+          </div>
+        </div>
+
+        <p class="lead reveal">草图里，内秦淮是喧哗，外秦淮是留白。查完语境，这个对照还在，但它不再是全部。</p>
+
+        <div class="claim__grid">
+          <div class="claim__before reveal">
+            <span class="kicker">原来的判断</span>
+            <p>内秦淮是消费的喧哗，<br>外秦淮是历史的留白。<br><em>保护，有时候是一种覆盖。</em></p>
+          </div>
+          <div class="claim__arrow" aria-hidden="true">→</div>
+          <div class="claim__after reveal">
+            <span class="kicker">看完语境之后</span>
+            <p>这是<strong>两种覆盖</strong>。<br>一种把历史做成可消费的夜景，<br>一种把历史做成可通行的堤岸。</p>
+          </div>
+        </div>
+
+        <p class="claim__question reveal">问题不是要不要保护，而是谁有权决定：<br>把哪一段历史，做成什么样的景观，给谁看，给谁走。</p>
+
+        <p class="claim__boundary reveal">边界：我只走了一条路线，只拍了一个傍晚，只录了 161 秒。它不证明两条河的日常，只证明这条路线上的声画差异，以及两种差异背后的同一套城市逻辑。</p>
+
+        <div class="bridge reveal">
+          <span class="bridge__line" aria-hidden="true"></span>
+          <p>所以，最后的问题不是“哪条河更真”，而是“我们凭什么认出一条河的历史”。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--end" id="question">
+      <div class="end__bg" aria-hidden="true"></div>
+      <div class="end__veil" aria-hidden="true"></div>
+      <div class="wrap end__inner">
+        <p class="eyebrow reveal">最后一个问题</p>
+        <h2 class="reveal">如果只凭声音和几张图片，<br>你能分辨出<br class="mobile-only">哪一段是南京的历史吗？</h2>
+        <p class="end__sub reveal">或者，你听到的只是两种被安排好的安静与热闹？</p>
+        <div class="end__actions reveal">
+          <button class="btn btn--light" id="replay" type="button">再听一次</button>
+          <a class="btn btn--ghost" href="#top">回到开头</a>
+        </div>
+
+        <div class="credits reveal">
+          <p>田野 / 摄影 / 录音：王逸轩</p>
+          <p>课程：媒体人文 · 南京大学 · 2026 秋</p>
+          <p class="micro">16 张照片 · 2 段录音 · 161 秒 · 非商业课程作品</p>
+        </div>
+
+        <details class="sources reveal">
+          <summary>参考与来源 <span aria-hidden="true">+</span></summary>
+          <ul>
+            <li>南京市水务局：《南京：千年水脉重焕彩 幸福秦淮入画来》，2026-10-26。<a href="https://shuiwu.nanjing.gov.cn/ztzl/djgz/202610/t20261026_6025951.html" target="_blank" rel="noopener">链接</a></li>
+            <li>南京市水务局：《200年一遇防洪标准！外秦淮河这项民生水利工程最新进展》，2026-04-27。<a href="http://shuiwu.nanjing.gov.cn/bmdt/202604/t20260427_5830502.html" target="_blank" rel="noopener">链接</a></li>
+            <li>江南时报：《南京历史名城保护与管理》，2024-10-27。<a href="https://www.jntimes.cn/zdzx/202410/t20241027_8416244.shtml" target="_blank" rel="noopener">链接</a></li>
+            <li>中国日报/新华社：《江苏南京：桨声灯影夜秦淮》，2023-08-23。<a href="http://cn.chinadaily.com.cn/a/202308/23/WS64e5659fa3109d7585e4a5c7.html" target="_blank" rel="noopener">链接</a></li>
+            <li>南京市地方志：《夫子庙商业中心区位于城南内秦淮河畔》。<a href="http://dfz.nanjing.gov.cn/ztzl/njzj/njjz/202203/P020220317645594065973.pdf" target="_blank" rel="noopener">链接</a></li>
+            <li>江苏省地方志：《南京1865与近代工业遗产保护》，2022-04-12。<a href="https://www.js-fz.cn/n100/20220412/i16878.html" target="_blank" rel="noopener">链接</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <span>两条秦淮河 / Two Qinhuai</span>
+      <span>2026 · 南京</span>
+      <a href="#top">回到开头 ↑</a>
+    </div>
+  </footer>
+
+  <div class="player" id="player" aria-label="声音播放器" aria-hidden="true">
+    <div class="player__tabs" role="group" aria-label="选择录音">
+      <button class="player__tab is-active" type="button" data-track="inner">内秦淮 <span>77 s</span></button>
+      <button class="player__tab" type="button" data-track="outer">外秦淮 <span>83 s</span></button>
+    </div>
+    <button class="player__play" id="playBtn" type="button" aria-label="播放">▶</button>
+    <div class="player__wave" id="playerWave" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <img id="playerWaveImg" src="assets/wave/inner.png" alt="">
+      <span class="player__fill" id="playerFill"></span>
+      <span class="player__head" id="playerHead"></span>
+    </div>
+    <div class="player__time"><span id="curTime">0:00</span> / <span id="durTime">1:17</span></div>
+    <button class="player__close" id="playerClose" type="button" aria-label="收起播放器">×</button>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <audio id="blindAudio" preload="auto" src="assets/audio/outer.m4a"></audio>
+
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="照片查看">
+    <div class="lightbox__backdrop" data-close></div>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption><span id="lightboxCap"></span><span id="lightboxCount"></span></figcaption>
+    </figure>
+    <button class="lightbox__close" type="button" data-close aria-label="关闭">×</button>
+    <button class="lightbox__prev" type="button" id="lightboxPrev" aria-label="上一张">‹</button>
+    <button class="lightbox__next" type="button" id="lightboxNext" aria-label="下一张">›</button>
+  </div>
+
+  <noscript><p class="noscript">这件作品需要 JavaScript 才能播放声音、切换影像和打开照片。请在启用 JavaScript 后重新加载。</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
